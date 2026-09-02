@@ -1,0 +1,35 @@
+<!--
+  GTM Custom HTML Tag — "ORG - Utility - Set Conversion Flag"
+
+  Writes a cookie recording that this conversion has been counted.
+  Fires on the same trigger as the conversion tags.
+
+  Tag firing priority: 0  (conversion tags use 10, so they evaluate first)
+
+  ADJUST: cookie name, domain, and the URL-extraction variable.
+
+  Notes:
+  - The leading dot on the domain makes the cookie readable across
+    subdomains. Without it the flag is invisible when the user returns
+    from a different subdomain, and the whole thing silently fails.
+  - Secure requires HTTPS. SameSite=Lax survives top-level navigation,
+    which is exactly the Back-button case this is guarding against.
+-->
+<script>
+(function () {
+  var uuid = {{ORG - UUID from URL}};
+
+  // No identifier: not the conversion page, nothing to record.
+  if (!uuid) { return; }
+
+  var expiry = new Date();
+  expiry.setTime(expiry.getTime() + (30 * 24 * 60 * 60 * 1000)); // 30 days
+
+  document.cookie = 'org_conv_flag=' + encodeURIComponent(uuid) +
+    ';expires=' + expiry.toUTCString() +
+    ';path=/' +
+    ';domain=.example.com' +
+    ';SameSite=Lax' +
+    ';Secure';
+})();
+</script>
