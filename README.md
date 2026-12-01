@@ -9,6 +9,8 @@ Each recipe is self-contained: the problem, why it happens, the code, how to wir
 | Recipe | Problem it solves |
 |---|---|
 | [conversion-deduplication](./conversion-deduplication) | A conversion tag on a redirect/interstitial page fires again when the user hits browser Back, inflating conversion counts in GA4 and ad platforms. |
+| [interaction-first-gtm-consent-mode-v2](./interaction-first-gtm-consent-mode-v2) | Synchronous GTM and CMP scripts block the main thread on Slow 4G mobile networks, dropping PageSpeed scores by 20+ points. |
+| [server-verified-form-datalayer](./server-verified-form-datalayer) | Standard DOM form triggers fire on spam and failed submissions, feeding false-positive conversions into GA4 and ad bidding algorithms. |
 
 ## Conventions
 
