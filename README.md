@@ -14,7 +14,7 @@ Each recipe is self-contained: the problem, why it happens, the code, how to wir
 
 ## Conventions
 
-- Variable and tag names use a short prefix (`LSI -` in the originals, shown here as `ORG -`) so custom assets sort together and are easy to spot in a crowded container.
+- Variable and tag names use a short prefix (e.g., ORG -)
 - Every recipe includes a Preview-mode verification procedure. A tag that fires in Preview is not the same as a tag that works — verify the negative case too.
 - Placeholders: `GTM-XXXXXXX`, `G-XXXXXXXXXX`, `example.com`.
 
